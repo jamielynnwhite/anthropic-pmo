@@ -8,13 +8,13 @@
 :root {
   --brand: #C75B2A;
   --brand-light: #F5EDE8;
-  --dark: #1A1A2E;
-  --mid: #4A5568;
-  --light: #F7F8FA;
+  --dark: #0F0F0F;
+  --mid: #6B7280;
+  --light: #F9FAFB;
   --white: #FFFFFF;
-  --border: #E2E8F0;
-  --accent: #2D6A9F;
-  --accent-light: #EBF4FF;
+  --border: #E5E7EB;
+  --accent: #1D4ED8;
+  --accent-light: #EFF6FF;
   --green: #1B6B45;
   --green-light: #E8F5EE;
   --purple: #5B2DA0;
@@ -27,7 +27,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; font-size: 14px; color: var(--dark); }
+html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; font-size: 15px; color: var(--dark); }
 
 /* ── LAYOUT ── */
 .app { display: flex; height: 100vh; overflow: hidden; }
@@ -442,7 +442,7 @@ html, body { height: 100%; font-family: 'Segoe UI', system-ui, -apple-system, sa
   font-family: inherit;
 }
 .ml-btn-primary { background: var(--dark); color: white; flex: 1; }
-.ml-btn-primary:hover { background: #2d2d4a; }
+.ml-btn-primary:hover { background: #1a1a1a; }
 .ml-btn-skip { background: var(--light); color: var(--mid); border: 1.5px solid var(--border); }
 .ml-btn-skip:hover { background: var(--border); color: var(--dark); }
 
@@ -513,7 +513,94 @@ html, body { height: 100%; font-family: 'Segoe UI', system-ui, -apple-system, sa
   font-family: inherit;
   transition: background 0.15s;
 }
-.ml-restart:hover { background: #2d2d4a; }
+.ml-restart:hover { background: #1a1a1a; }
+
+/* ═══════════════════════════════════════════
+   7 DIMENSIONS PAGE
+═══════════════════════════════════════════ */
+.dim-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.dim-card {
+  background: white;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  border-top: 4px solid;
+  padding: 22px 24px;
+  margin-bottom: 14px;
+}
+.dim-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.dim-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.dim-name {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  margin-bottom: 5px;
+}
+.dim-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.dim-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+.dim-section-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 7px;
+}
+.dim-section-text {
+  font-size: 12.5px;
+  color: var(--dark);
+  line-height: 1.65;
+}
+.dim-bullets { list-style: none; margin-top: 2px; }
+.dim-bullets li {
+  font-size: 12px;
+  color: var(--mid);
+  padding: 3px 0 3px 14px;
+  position: relative;
+  line-height: 1.45;
+}
+.dim-bullets li::before { content: '→'; position: absolute; left: 0; font-size: 10px; top: 5px; color: var(--brand); }
+.dim-footer {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.dim-connect {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--light);
+  color: var(--mid);
+  border: 1px solid var(--border);
+}
 
 /* ═══════════════════════════════════════════
    EXECUTIVE BRIEF COVER PAGE
@@ -850,6 +937,9 @@ html, body { height: 100%; font-family: 'Segoe UI', system-ui, -apple-system, sa
   <div class="nav-item" data-page="portfolio">
     <span class="nav-icon">◈</span> Portfolio Map
   </div>
+  <div class="nav-item" data-page="dimensions">
+    <span class="nav-icon">◉</span> 7 Dimensions
+  </div>
 
   <div class="sidebar-section-label">Initiatives</div>
   <div class="nav-item" data-page="level-framework">
@@ -883,7 +973,7 @@ html, body { height: 100%; font-family: 'Segoe UI', system-ui, -apple-system, sa
   <!-- TOP BAR -->
   <div class="topbar">
     <div class="topbar-left">
-      <div class="topbar-title" id="topbar-title">Portfolio Map</div>
+      <div class="topbar-title" id="topbar-title">Executive Brief</div>
       <div class="topbar-sub" id="topbar-sub">People PMO · Executive Alignment Brief · Feb 2026</div>
     </div>
     <div class="phase-selector">
@@ -1188,6 +1278,312 @@ html, body { height: 100%; font-family: 'Segoe UI', system-ui, -apple-system, sa
     </div>
 
   </div><!-- /portfolio -->
+
+  <!-- ═══ PAGE: 7 DIMENSIONS ═══ -->
+  <div class="page" id="page-dimensions">
+    <div class="page-header">
+      <h1>The 7 Dimensions</h1>
+      <div class="lead">The common language across every initiative in this portfolio. These are not job competencies or performance categories — they are enduring attributes that define what it looks like to do consequential work with integrity at Anthropic's unique scale and operating context.</div>
+    </div>
+
+    <div class="dim-intro-grid">
+      <div class="callout callout-brand" style="margin-top:0;">
+        <strong>Why these seven?</strong> Each dimension emerged from a single question: what does it actually look like to contribute to Anthropic's mission well — not just technically, but as a complete person at the frontier of AI development? The 7 dimensions are the answer. They define what we hire for, what we level against, what we pay for, what we develop daily, and what we review semi-annually. Nothing in this portfolio stands alone from them.
+      </div>
+      <div class="callout callout-green" style="margin-top:0;">
+        <strong>Safety Consciousness is a threshold, not a score.</strong> It is the one dimension that cannot be traded off against exceptional performance elsewhere. A candidate or employee who fails the Safety Consciousness threshold is a no-hire or escalation — regardless of scores on every other dimension. This is structural by design. The threshold must be enforced in systems, not just culture, because culture degrades at scale.
+      </div>
+    </div>
+
+    <div class="section-label">The Seven Dimensions — Full Definitions</div>
+
+    <!-- 1. Safety Consciousness -->
+    <div class="dim-card" style="border-top-color:var(--green)">
+      <div class="dim-card-header">
+        <div class="dim-icon" style="background:var(--green-light);color:var(--green);">🛡</div>
+        <div>
+          <div class="dim-name">Safety Consciousness</div>
+          <div class="dim-tags">
+            <span class="badge" style="background:var(--green-light);color:var(--green);">Threshold</span>
+            <span class="threshold-badge">Non-negotiable floor at every level</span>
+          </div>
+        </div>
+      </div>
+      <div class="dim-body">
+        <div>
+          <div class="dim-section-label">What it captures</div>
+          <div class="dim-section-text">Proactive risk identification, resistance to shortcuts, and second-order thinking about harm. Not rule-following — the internalized understanding that at Anthropic's scale, how you work matters as much as what you build.</div>
+        </div>
+        <div>
+          <div class="dim-section-label">Why it's a threshold here</div>
+          <div class="dim-section-text">No amount of Technical Mastery compensates for a safety blind spot at the AI frontier. One person who systematically underweights risk can compromise work that affects millions. This dimension is designed to be structurally non-negotiable — enforced at hiring, maintained in performance, and escalated independently when it fails.</div>
+        </div>
+        <div>
+          <div class="dim-section-label">What it looks like</div>
+          <ul class="dim-bullets">
+            <li>Surfaces risks others haven't noticed, without being asked</li>
+            <li>Resists shipping when the risk profile is unclear</li>
+            <li>Thinks in second-order effects on real people, concretely</li>
+            <li>Escalates safety concerns across reporting lines when needed</li>
+            <li>Applies safety thinking to their specific domain context</li>
+          </ul>
+        </div>
+      </div>
+      <div class="dim-footer">
+        <span class="dim-connect">Hiring — hard threshold at entry</span>
+        <span class="dim-connect">Performance — independent escalation path</span>
+        <span class="dim-connect">L&D — daily Safety & Constitution pillar</span>
+        <span class="dim-connect">Comp — primary equity input</span>
+        <span class="dim-connect">Reviews — calibrated at every cycle</span>
+      </div>
+    </div>
+
+    <!-- 2. Epistemic Integrity -->
+    <div class="dim-card" style="border-top-color:var(--accent)">
+      <div class="dim-card-header">
+        <div class="dim-icon" style="background:var(--accent-light);color:var(--accent);">⚖</div>
+        <div>
+          <div class="dim-name">Epistemic Integrity</div>
+          <div class="dim-tags">
+            <span class="badge" style="background:var(--accent-light);color:var(--accent);">Growth dimension</span>
+            <span class="threshold-badge">Threshold at L03+</span>
+          </div>
+        </div>
+      </div>
+      <div class="dim-body">
+        <div>
+          <div class="dim-section-label">What it captures</div>
+          <div class="dim-section-text">Calibrated uncertainty, honest updating when evidence changes, and genuine humility under ambiguity. The commitment to representing what you actually know — and what you don't — with accuracy.</div>
+        </div>
+        <div>
+          <div class="dim-section-label">Why it matters here</div>
+          <div class="dim-section-text">Anthropic operates in a domain where overconfidence is a safety risk. Models built by people who can't update their beliefs or who misrepresent uncertainty will embed that overconfidence into the work. Epistemic Integrity is the cognitive immune system against that failure mode.</div>
+        </div>
+        <div>
+          <div class="dim-section-label">What it looks like</div>
+          <ul class="dim-bullets">
+            <li>Updates beliefs visibly when presented with countervailing evidence</li>
+            <li>Accurately represents uncertainty, including to leadership</li>
+            <li>Disagrees with conclusions they can't support, even under pressure</li>
+            <li>Asks questions rather than projecting confidence they don't have</li>
+            <li>Doesn't let narrative pull override evidence</li>
+          </ul>
+        </div>
+      </div>
+      <div class="dim-footer">
+        <span class="dim-connect">Hiring — Values interview dimension</span>
+        <span class="dim-connect">Levels — drives progression at L03+</span>
+        <span class="dim-connect">Comp — secondary base calibration</span>
+        <span class="dim-connect">Reviews — behavioral anchors per level</span>
+      </div>
+    </div>
+
+    <!-- 3. Mission Pull -->
+    <div class="dim-card" style="border-top-color:var(--brand)">
+      <div class="dim-card-header">
+        <div class="dim-icon" style="background:var(--brand-light);color:var(--brand);">◎</div>
+        <div>
+          <div class="dim-name">Mission Pull</div>
+          <div class="dim-tags">
+            <span class="badge" style="background:var(--brand-light);color:var(--brand);">Growth dimension</span>
+            <span class="badge" style="background:var(--brand-light);color:var(--brand);">Primary equity input</span>
+          </div>
+        </div>
+      </div>
+      <div class="dim-body">
+        <div>
+          <div class="dim-section-label">What it captures</div>
+          <div class="dim-section-text">The depth of internalization of why this work matters — not performance of caring, but genuine investment in the stakes of the mission. Mission Pull is visible in how you reason, not just what you say.</div>
+        </div>
+        <div>
+          <div class="dim-section-label">Why it matters here</div>
+          <div class="dim-section-text">Mission Pull is the hardest dimension to assess and the most important to get right. People who perform caring burn out or become politically motivated. People who genuinely internalize the stakes make different decisions under pressure — and at Anthropic, there is always pressure. It is the primary driver of long-term equity because we want to retain those who most embody why we exist.</div>
+        </div>
+        <div>
+          <div class="dim-section-label">What it looks like</div>
+          <ul class="dim-bullets">
+            <li>References human stakes in non-performative contexts</li>
+            <li>Stays engaged with hard ethical questions rather than routing around them</li>
+            <li>Makes decisions with the mission in view, not just the task</li>
+            <li>Mission Pull is visible in how they disagree — not just how they advocate</li>
+            <li>Does the hard, unglamorous work because it matters, not because it's visible</li>
+          </ul>
+        </div>
+      </div>
+      <div class="dim-footer">
+        <span class="dim-connect">Hiring — Mission Pull authenticity screen</span>
+        <span class="dim-connect">L&D — Industry Empathy pillar develops it</span>
+        <span class="dim-connect">Comp — primary equity weighting</span>
+        <span class="dim-connect">Levels — indirect base link</span>
+      </div>
+    </div>
+
+    <!-- 4. Technical Mastery -->
+    <div class="dim-card" style="border-top-color:var(--purple)">
+      <div class="dim-card-header">
+        <div class="dim-icon" style="background:var(--purple-light);color:var(--purple);">⚙</div>
+        <div>
+          <div class="dim-name">Technical Mastery</div>
+          <div class="dim-tags">
+            <span class="badge" style="background:var(--purple-light);color:var(--purple);">Growth dimension</span>
+            <span class="badge" style="background:var(--purple-light);color:var(--purple);">Primary base comp driver</span>
+          </div>
+        </div>
+      </div>
+      <div class="dim-body">
+        <div>
+          <div class="dim-section-label">What it captures</div>
+          <div class="dim-section-text">Domain depth and frontier orientation — the ability to not just execute within a domain but to push it forward. Technical Mastery is about where you are relative to the edge of what's known, not relative to what's standard.</div>
+        </div>
+        <div>
+          <div class="dim-section-label">Why it matters here</div>
+          <div class="dim-section-text">Anthropic needs people operating at the frontier of their domain. Technical Mastery isn't about current knowledge — it's about the capacity to keep learning beyond what anyone currently knows. It is the primary driver of base compensation because it most directly predicts output quality at the frontier.</div>
+        </div>
+        <div>
+          <div class="dim-section-label">What it looks like</div>
+          <ul class="dim-bullets">
+            <li>Works at the edge of established practice, not just within it</li>
+            <li>Builds adjacent technical literacy intentionally</li>
+            <li>Contributes to how the field understands a problem</li>
+            <li>Tracks the frontier actively, not reactively</li>
+            <li>Learning Metabolism and Technical Mastery compound each other</li>
+          </ul>
+        </div>
+      </div>
+      <div class="dim-footer">
+        <span class="dim-connect">Hiring — Technical interview dimension</span>
+        <span class="dim-connect">Levels — primary driver at all levels</span>
+        <span class="dim-connect">Comp — primary base calibration</span>
+        <span class="dim-connect">L&D — Technical Resilience pillar</span>
+      </div>
+    </div>
+
+    <!-- 5. Learning Metabolism -->
+    <div class="dim-card" style="border-top-color:var(--teal)">
+      <div class="dim-card-header">
+        <div class="dim-icon" style="background:var(--teal-light);color:var(--teal);">⟳</div>
+        <div>
+          <div class="dim-name">Learning Metabolism</div>
+          <div class="dim-tags">
+            <span class="badge" style="background:var(--teal-light);color:var(--teal);">Growth dimension</span>
+            <span class="badge" style="background:var(--teal-light);color:var(--teal);">Band progression driver</span>
+          </div>
+        </div>
+      </div>
+      <div class="dim-body">
+        <div>
+          <div class="dim-section-label">What it captures</div>
+          <div class="dim-section-text">The rate and quality of development over time — not what you know, but how fast you grow and how you use what you learn. Learning Metabolism is a velocity measure, not a snapshot.</div>
+        </div>
+        <div>
+          <div class="dim-section-label">Why it matters here</div>
+          <div class="dim-section-text">AI development moves faster than any current knowledge base. The ability to learn, synthesize, and apply at speed is a survival skill for doing this work well over time. Someone with exceptional Learning Metabolism at L02 will outperform a static expert at L04 within 18 months. The field demands it.</div>
+        </div>
+        <div>
+          <div class="dim-section-label">What it looks like</div>
+          <ul class="dim-bullets">
+            <li>Synthesizes across domains, not just within their silo</li>
+            <li>Actively seeks disconfirming evidence for their mental models</li>
+            <li>Gets measurably better over 6-month cycles</li>
+            <li>Tracks their own development explicitly and without prompting</li>
+            <li>Applies new knowledge faster than peers at the same level</li>
+          </ul>
+        </div>
+      </div>
+      <div class="dim-footer">
+        <span class="dim-connect">Hiring — Collaboration interview dimension</span>
+        <span class="dim-connect">Levels — progression velocity driver</span>
+        <span class="dim-connect">Comp — band progression anchor</span>
+        <span class="dim-connect">Reviews — tracked cycle over cycle</span>
+        <span class="dim-connect">L&D — all three pillars develop it</span>
+      </div>
+    </div>
+
+    <!-- 6. Collaborative Integrity -->
+    <div class="dim-card" style="border-top-color:var(--gold)">
+      <div class="dim-card-header">
+        <div class="dim-icon" style="background:var(--gold-light);color:var(--gold);">⬡</div>
+        <div>
+          <div class="dim-name">Collaborative Integrity</div>
+          <div class="dim-tags">
+            <span class="badge" style="background:var(--gold-light);color:var(--gold);">Growth dimension</span>
+            <span class="badge" style="background:var(--gold-light);color:var(--gold);">Strong equity input</span>
+          </div>
+        </div>
+      </div>
+      <div class="dim-body">
+        <div>
+          <div class="dim-section-label">What it captures</div>
+          <div class="dim-section-text">Influence through evidence and reasoning, not politics — and making others more capable through your presence. Collaborative Integrity is the antibody against the organizational failure modes that kill mission-driven companies from the inside.</div>
+        </div>
+        <div>
+          <div class="dim-section-label">Why it matters here</div>
+          <div class="dim-section-text">At the frontier, teams that prioritize epistemics over politics make better technical and ethical decisions. People who manipulate rather than reason toward conclusions embed their blind spots into the work. Collaborative Integrity is measured in behavior — especially in moments of disagreement and ambiguity, where the incentive to optimize for yourself is highest.</div>
+        </div>
+        <div>
+          <div class="dim-section-label">What it looks like</div>
+          <ul class="dim-bullets">
+            <li>Argues from evidence, even when the outcome is uncertain</li>
+            <li>Makes others more effective, not more dependent on them</li>
+            <li>Creates knowledge assets others can use independently</li>
+            <li>Holds their position under social pressure when evidence supports it</li>
+            <li>Lets go of positions cleanly when it doesn't</li>
+          </ul>
+        </div>
+      </div>
+      <div class="dim-footer">
+        <span class="dim-connect">Hiring — Collaboration interview dimension</span>
+        <span class="dim-connect">Comp — strong equity weighting</span>
+        <span class="dim-connect">Reviews — behavioral anchors at L03+</span>
+        <span class="dim-connect">L&D — Industry Empathy builds it</span>
+      </div>
+    </div>
+
+    <!-- 7. Resilience -->
+    <div class="dim-card" style="border-top-color:#6B7280">
+      <div class="dim-card-header">
+        <div class="dim-icon" style="background:#F3F4F6;color:#374151;">◆</div>
+        <div>
+          <div class="dim-name">Resilience</div>
+          <div class="dim-tags">
+            <span class="badge" style="background:#F3F4F6;color:#374151;">Growth dimension</span>
+            <span class="badge" style="background:#F3F4F6;color:#374151;">Unique to Anthropic's context</span>
+          </div>
+        </div>
+      </div>
+      <div class="dim-body">
+        <div>
+          <div class="dim-section-label">What it captures</div>
+          <div class="dim-section-text">Sustained careful thinking under the specific existential pressures of Anthropic's operating context — the ability to do thoughtful work even when the stakes are enormous and the urgency to move fast is highest.</div>
+        </div>
+        <div>
+          <div class="dim-section-label">Why it matters here</div>
+          <div class="dim-section-text">Most organizations don't ask employees to operate under the psychological weight of building what may be the most consequential technology in human history. Anthropic does. Resilience here isn't about grinding — it's about maintaining epistemic quality and safety consciousness precisely when the pressure to compromise is highest. Resilience is what keeps Safety Consciousness intact under deadlines.</div>
+        </div>
+        <div>
+          <div class="dim-section-label">What it looks like</div>
+          <ul class="dim-bullets">
+            <li>Maintains careful risk thinking under deadline pressure</li>
+            <li>Distinguishes productive urgency from panic-driven shortcuts</li>
+            <li>Recovers from high-pressure periods without eroding core safety behaviors</li>
+            <li>Can sit with unresolved uncertainty without resolving it prematurely</li>
+            <li>Stays engaged with hard questions when it would be easier to route around them</li>
+          </ul>
+        </div>
+      </div>
+      <div class="dim-footer">
+        <span class="dim-connect">Hiring — HM synthesis interview</span>
+        <span class="dim-connect">Levels — indirect, observed over time</span>
+        <span class="dim-connect">Comp — moderate equity input</span>
+        <span class="dim-connect">Performance — tracked in quarterly check-ins</span>
+      </div>
+    </div>
+
+    <div class="callout callout-brand" style="margin-top:6px;">
+      <strong>How the dimensions connect:</strong> The Level Framework defines what each dimension looks like at each level → Hiring screens for them at entry → Compensation rewards them over time → Performance management builds them continuously → Reviews calibrate them semi-annually → L&D develops them daily. The dimensions are not additive — they are a system. Exceptional scores on five dimensions with a gap in Safety Consciousness or Epistemic Integrity creates a different risk profile than moderate scores across all seven.
+    </div>
+
+  </div><!-- /dimensions -->
 
 
   <!-- ═══ PAGE: LEVEL FRAMEWORK ═══ -->
@@ -1904,6 +2300,7 @@ const scenarios = [
 // ════════════════════════════════════════
 const pageTitles = {
   'cover': 'Executive Brief',
+  'dimensions': '7 Dimensions',
   'portfolio': 'Portfolio Map',
   'level-framework': 'Level Framework',
   'hiring': 'Hiring & Evaluation',
