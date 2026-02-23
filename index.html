@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Anthropic People PMO — Strategic Portfolio</title>
+<title>Anthropic People PMO — Executive Brief</title>
 <style>
 :root {
   --brand: #C75B2A;
@@ -514,6 +514,321 @@ html, body { height: 100%; font-family: 'Segoe UI', system-ui, -apple-system, sa
   transition: background 0.15s;
 }
 .ml-restart:hover { background: #2d2d4a; }
+
+/* ═══════════════════════════════════════════
+   EXECUTIVE BRIEF COVER PAGE
+═══════════════════════════════════════════ */
+#page-cover {
+  padding: 0;
+  background: var(--dark);
+  min-height: calc(100vh - 53px);
+}
+
+.cover-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 56px 56px 72px;
+}
+
+/* Header */
+.cover-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 16px;
+}
+.cover-headline {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: white;
+  line-height: 1.15;
+  max-width: 720px;
+  margin-bottom: 20px;
+}
+.cover-headline span { color: var(--brand); }
+.cover-context {
+  font-size: 14px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.7;
+  max-width: 640px;
+  margin-bottom: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Stat row */
+.cover-stats {
+  display: flex;
+  gap: 0;
+  margin-bottom: 52px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.cover-stat {
+  flex: 1;
+  padding: 22px 24px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.cover-stat:last-child { border-right: none; }
+.cover-stat .num {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--brand);
+  letter-spacing: -0.5px;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+.cover-stat .lbl {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.4;
+}
+
+/* Sections */
+.cover-section { margin-bottom: 44px; }
+.cover-section-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 16px;
+}
+.cover-section-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+}
+.cover-section-body {
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.62);
+  line-height: 1.75;
+  max-width: 700px;
+}
+
+/* Gap cards */
+.cover-gap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+.cover-gap-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.cover-gap-card .gap-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 6px;
+}
+.cover-gap-card .gap-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 4px;
+}
+.cover-gap-card .gap-desc {
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.5;
+}
+
+/* Initiative list */
+.cover-initiatives {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+.cover-init {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.cover-init:hover { background: rgba(255,255,255,0.07); }
+.cover-init .init-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.cover-init .init-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 2px;
+}
+.cover-init .init-role {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.4;
+}
+
+/* Risk section */
+.cover-risk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+.cover-risk-card {
+  background: rgba(233,69,96,0.07);
+  border: 1px solid rgba(233,69,96,0.2);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.cover-risk-card .risk-phase {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(233,69,96,0.7);
+  margin-bottom: 8px;
+}
+.cover-risk-card .risk-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 5px;
+}
+.cover-risk-card .risk-desc {
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.5;
+}
+
+/* Ask section */
+.cover-ask-list {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cover-ask-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: rgba(199,91,42,0.08);
+  border: 1px solid rgba(199,91,42,0.2);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.cover-ask-num {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--brand);
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 1px;
+  width: 24px;
+}
+.cover-ask-content .ask-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 3px;
+}
+.cover-ask-content .ask-desc {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.5;
+}
+
+/* Phases bar */
+.cover-phases {
+  display: flex;
+  gap: 0;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 18px;
+}
+.cover-phase {
+  flex: 1;
+  padding: 18px 20px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.cover-phase:last-child { border-right: none; }
+.cover-phase .ph-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 6px;
+}
+.cover-phase .ph-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 4px;
+}
+.cover-phase .ph-when {
+  font-size: 11px;
+  color: var(--brand);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.cover-phase .ph-desc {
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.5;
+}
+
+/* Enter button */
+.cover-enter {
+  margin-top: 52px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cover-enter-left .label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 4px;
+}
+.cover-enter-left .names {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+}
+.cover-enter-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--brand);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 28px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+.cover-enter-btn:hover { background: #b0502a; }
+.cover-enter-btn .arrow { font-size: 16px; }
 </style>
 </head>
 <body>
@@ -526,8 +841,13 @@ html, body { height: 100%; font-family: 'Segoe UI', system-ui, -apple-system, sa
     <div class="subtitle">People PMO · Strategic Portfolio</div>
   </div>
 
-  <div class="sidebar-section-label">Overview</div>
-  <div class="nav-item active" data-page="portfolio">
+  <div class="sidebar-section-label">Executive</div>
+  <div class="nav-item active" data-page="cover">
+    <span class="nav-icon">◉</span> Executive Brief
+  </div>
+
+  <div class="sidebar-section-label">Portfolio</div>
+  <div class="nav-item" data-page="portfolio">
     <span class="nav-icon">◈</span> Portfolio Map
   </div>
 
@@ -564,7 +884,7 @@ html, body { height: 100%; font-family: 'Segoe UI', system-ui, -apple-system, sa
   <div class="topbar">
     <div class="topbar-left">
       <div class="topbar-title" id="topbar-title">Portfolio Map</div>
-      <div class="topbar-sub">People PMO · Feb 2026 · ~2,500 employees</div>
+      <div class="topbar-sub" id="topbar-sub">People PMO · Executive Alignment Brief · Feb 2026</div>
     </div>
     <div class="phase-selector">
       <button class="phase-btn active" data-phase="pilot">Pilot</button>
@@ -573,8 +893,220 @@ html, body { height: 100%; font-family: 'Segoe UI', system-ui, -apple-system, sa
     </div>
   </div>
 
+  <!-- ═══ PAGE: EXECUTIVE BRIEF ═══ -->
+  <div class="page active" id="page-cover">
+    <div class="cover-inner">
+
+      <!-- Header -->
+      <div class="cover-eyebrow">Executive Alignment Brief · People PMO · February 2026 · Confidential</div>
+      <div class="cover-headline">We are building the most<br>consequential technology<br>in human history.<br><span>Our people infrastructure<br>needs to match.</span></div>
+      <div class="cover-context">Anthropic has crossed 2,500 employees, raised at a $380B valuation, and is scaling toward 5,000. We are operating without a CHRO or CPO. The informal people systems that served us well at 200 people are beginning to create structural risk at our current scale — and that risk compounds every quarter we don't address it. This brief outlines a portfolio of six interconnected initiatives and asks for executive alignment on the framework, the phasing, and the resourcing needed to build them.</div>
+
+      <!-- Stats -->
+      <div class="cover-stats">
+        <div class="cover-stat">
+          <div class="num">2,500+</div>
+          <div class="lbl">Employees today<br>No CHRO/CPO</div>
+        </div>
+        <div class="cover-stat">
+          <div class="num">5,000</div>
+          <div class="lbl">Near-term headcount<br>target</div>
+        </div>
+        <div class="cover-stat">
+          <div class="num">$380B</div>
+          <div class="lbl">Valuation<br>Series G · Feb 2026</div>
+        </div>
+        <div class="cover-stat">
+          <div class="num">80%</div>
+          <div class="lbl">2-year+ employee<br>retention today</div>
+        </div>
+        <div class="cover-stat">
+          <div class="num">6</div>
+          <div class="lbl">Interconnected initiatives<br>in this portfolio</div>
+        </div>
+      </div>
+
+      <!-- The Gap -->
+      <div class="cover-section">
+        <div class="cover-section-label">The Gap</div>
+        <div class="cover-section-title">What we don't have — and why it matters now</div>
+        <div class="cover-section-body">At 2,500 employees, the absence of foundational people infrastructure is no longer a gap we can work around. It is a source of mission risk. Without a shared level framework, we make inconsistent hiring and compensation decisions. Without safety-integrated L&D, we rely on culture to carry what structure should support. Without performance systems built for our values, we measure the wrong things or nothing at all.</div>
+        <div class="cover-gap-grid">
+          <div class="cover-gap-card">
+            <div class="gap-label">Structural</div>
+            <div class="gap-title">No CHRO or CPO</div>
+            <div class="gap-desc">At our scale and growth rate, the absence of senior People leadership is unusual. The PMO is filling the gap operationally — this portfolio is the case for filling it structurally.</div>
+          </div>
+          <div class="cover-gap-card">
+            <div class="gap-label">Foundational</div>
+            <div class="gap-title">No shared level framework</div>
+            <div class="gap-desc">Inconsistent leveling across functions creates comp inequity, hiring friction, and calibration failure in performance reviews. Every hire made without it is harder to course-correct later.</div>
+          </div>
+          <div class="cover-gap-card">
+            <div class="gap-label">Cultural</div>
+            <div class="gap-title">Safety culture carried by people, not systems</div>
+            <div class="gap-desc">Our safety consciousness today depends on the right people being in the room. At 5,000 employees, we cannot rely on that. Safety must be embedded in hiring, performance, and learning — structurally.</div>
+          </div>
+          <div class="cover-gap-card">
+            <div class="gap-label">Operational</div>
+            <div class="gap-title">No L&D infrastructure</div>
+            <div class="gap-desc">We have no systematic way to develop the dimensions we say we value, expose employees to the human stakes of their work, or build the resilience required to operate at the frontier.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Portfolio -->
+      <div class="cover-section">
+        <div class="cover-section-label">The Proposal</div>
+        <div class="cover-section-title">Six initiatives. One framework. Built to scale together.</div>
+        <div class="cover-section-body">These are not six separate HR projects. They are a single interconnected system built on seven shared dimensions that reflect what Anthropic actually values in its people — Safety Consciousness, Epistemic Integrity, Mission Pull, Technical Mastery, Learning Metabolism, Collaborative Integrity, and Resilience. Each initiative reinforces the others. Building them in isolation would recreate the fragmentation we're trying to solve.</div>
+        <div class="cover-initiatives">
+          <div class="cover-init" onclick="navigate('level-framework')">
+            <div class="init-dot" style="background:var(--purple)"></div>
+            <div>
+              <div class="init-name">Level Framework</div>
+              <div class="init-role">The spine. Defines what we value and how we recognize it across every function and track.</div>
+            </div>
+          </div>
+          <div class="cover-init" onclick="navigate('hiring')">
+            <div class="init-dot" style="background:var(--accent)"></div>
+            <div>
+              <div class="init-name">Hiring & Evaluation</div>
+              <div class="init-role">Dimension-based structured interviewing. Safety Consciousness as a non-negotiable threshold at entry.</div>
+            </div>
+          </div>
+          <div class="cover-init" onclick="navigate('compensation')">
+            <div class="init-dot" style="background:var(--gold)"></div>
+            <div>
+              <div class="init-name">Compensation Planning</div>
+              <div class="init-role">Base tied to Technical Mastery. Equity tied to mission-correlated dimensions. IC/Manager parity by design.</div>
+            </div>
+          </div>
+          <div class="cover-init" onclick="navigate('perf-mgmt')">
+            <div class="init-dot" style="background:var(--teal)"></div>
+            <div>
+              <div class="init-name">Performance Management</div>
+              <div class="init-role">Continuous feedback. Quarterly dimension check-ins. Manager effectiveness as a tracked metric.</div>
+            </div>
+          </div>
+          <div class="cover-init" onclick="navigate('perf-reviews')">
+            <div class="init-dot" style="background:var(--mid)"></div>
+            <div>
+              <div class="init-name">Performance Reviews</div>
+              <div class="init-role">Semi-annual calibration with behavioral anchors. Every outcome triggers a downstream action.</div>
+            </div>
+          </div>
+          <div class="cover-init" onclick="navigate('learning')">
+            <div class="init-dot" style="background:var(--green)"></div>
+            <div>
+              <div class="init-name">Learning & Development</div>
+              <div class="init-role">Safety daily. Technical resilience. Industry empathy — the differentiating layer unique to Anthropic.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Risk of Inaction -->
+      <div class="cover-section">
+        <div class="cover-section-label">The Cost of Waiting</div>
+        <div class="cover-section-title">What happens if we don't build this</div>
+        <div class="cover-risk-grid">
+          <div class="cover-risk-card">
+            <div class="risk-phase">Now — 2,500 employees</div>
+            <div class="risk-title">Inconsistency compounds</div>
+            <div class="risk-desc">Every hire made without a level framework, every comp decision made without bands, every review cycle without rubrics creates technical debt that gets harder to unwind. The cost of fixing it grows with headcount.</div>
+          </div>
+          <div class="cover-risk-card">
+            <div class="risk-phase">Scaling to 3,500</div>
+            <div class="risk-title">Culture dilution</div>
+            <div class="risk-desc">Safety consciousness and Mission Pull today are carried by the founding team's proximity and the strength of a small culture. At 3,500 employees across 8 offices, proximity ends. Structure must take its place.</div>
+          </div>
+          <div class="cover-risk-card">
+            <div class="risk-phase">At 5,000</div>
+            <div class="risk-title">Mission drift becomes structural</div>
+            <div class="risk-desc">Without systems that operationalize our values — in who we hire, how we develop them, what we reward — we become a company that talks about its mission rather than one that embeds it in every person decision made every day.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phases -->
+      <div class="cover-section">
+        <div class="cover-section-label">The Timeline</div>
+        <div class="cover-section-title">Three phases, built sequentially and together</div>
+        <div class="cover-phases">
+          <div class="cover-phase">
+            <div class="ph-label">Phase 1</div>
+            <div class="ph-name">Pilot</div>
+            <div class="ph-when">Q1–Q2 2026</div>
+            <div class="ph-desc">Validate the framework with one function. Test dimension-based hiring, level calibration, and microlearning with a cohort of ~50. Learn before we scale.</div>
+          </div>
+          <div class="cover-phase">
+            <div class="ph-label">Phase 2</div>
+            <div class="ph-name">Company-wide rollout</div>
+            <div class="ph-when">H2 2026 – H1 2027</div>
+            <div class="ph-desc">Deploy all six initiatives across all functions. Full HRIS integration, manager certification, mandatory safety curriculum, and comp band modeling complete.</div>
+          </div>
+          <div class="cover-phase">
+            <div class="ph-label">Phase 3</div>
+            <div class="ph-name">Scale to 5,000</div>
+            <div class="ph-when">2027 and beyond</div>
+            <div class="ph-desc">Automated systems, international adaptation, AI-personalized L&D, and external industry partnerships. People infrastructure as a competitive and mission advantage.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Ask -->
+      <div class="cover-section">
+        <div class="cover-section-label">What We're Asking For</div>
+        <div class="cover-section-title">Four decisions from this room</div>
+        <div class="cover-ask-list">
+          <div class="cover-ask-item">
+            <div class="cover-ask-num">1</div>
+            <div class="cover-ask-content">
+              <div class="ask-title">Alignment on the 7-dimension framework as the foundation</div>
+              <div class="ask-desc">The seven dimensions — particularly Safety Consciousness as a non-negotiable threshold — need executive endorsement to carry weight in hiring, compensation, and review decisions. This cannot be a People team initiative alone.</div>
+            </div>
+          </div>
+          <div class="cover-ask-item">
+            <div class="cover-ask-num">2</div>
+            <div class="cover-ask-content">
+              <div class="ask-title">Resource commitment for the pilot phase</div>
+              <div class="ask-desc">The pilot requires dedicated PMO headcount, a learning platform budget, and 10–15% time from participating function leads for calibration sessions and hiring panel training. We need a clear yes before Q1 begins.</div>
+            </div>
+          </div>
+          <div class="cover-ask-item">
+            <div class="cover-ask-num">3</div>
+            <div class="cover-ask-content">
+              <div class="ask-title">Executive sponsor designation per initiative</div>
+              <div class="ask-desc">Each of the six initiatives needs a named executive sponsor who owns the decision rights, escalation path, and stakeholder alignment for their area. People PMO leads the build — sponsors provide the organizational authority.</div>
+            </div>
+          </div>
+          <div class="cover-ask-item">
+            <div class="cover-ask-num">4</div>
+            <div class="cover-ask-content">
+              <div class="ask-title">Agreement to treat this as a portfolio, not a project list</div>
+              <div class="ask-desc">These six initiatives share a framework, a language, and a set of dependencies. Funding three and deprioritizing two creates the fragmentation we're trying to solve. We're asking for portfolio-level commitment, or an honest conversation about what to defer.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer / Enter -->
+      <div class="cover-enter">
+        <div class="cover-enter-left">
+          <div class="label">Prepared by</div>
+          <div class="names">People PMO · For executive review and alignment · February 2026</div>
+        </div>
+        <button class="cover-enter-btn" onclick="navigate('portfolio')">
+          Explore the full portfolio <span class="arrow">→</span>
+        </button>
+      </div>
+
+    </div>
+  </div><!-- /cover -->
+
   <!-- ═══ PAGE: PORTFOLIO ═══ -->
-  <div class="page active" id="page-portfolio">
+  <div class="page" id="page-portfolio">
 
     <div class="portfolio-hero">
       <h2>People PMO — Strategic Portfolio</h2>
@@ -1371,6 +1903,7 @@ const scenarios = [
 // NAVIGATION
 // ════════════════════════════════════════
 const pageTitles = {
+  'cover': 'Executive Brief',
   'portfolio': 'Portfolio Map',
   'level-framework': 'Level Framework',
   'hiring': 'Hiring & Evaluation',
