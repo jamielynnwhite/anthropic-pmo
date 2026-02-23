@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Anthropic People PMO — Strategic Portfolio</title>
+<style>
+:root {
+  --brand: #C75B2A;
+  --brand-light: #F5EDE8;
+  --dark: #1A1A2E;
+  --mid: #4A5568;
+  --light: #F7F8FA;
+  --white: #FFFFFF;
+  --border: #E2E8F0;
+  --accent: #2D6A9F;
+  --accent-light: #EBF4FF;
+  --green: #1B6B45;
+  --green-light: #E8F5EE;
+  --purple: #5B2DA0;
+  --purple-light: #F0EAFF;
+  --teal: #0F6674;
+  --teal-light: #E5F4F7;
+  --gold: #8B6914;
+  --gold-light: #FEF9E7;
+  --sidebar-w: 248px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; font-size: 14px; color: var(--dark); }
+
+/* ── LAYOUT ── */
+.app { display: flex; height: 100vh; overflow: hidden; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--dark);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+.sidebar-logo {
+  padding: 22px 20px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.sidebar-logo .wordmark { font-size: 15px; font-weight: 800; color: var(--brand); letter-spacing: 0.5px; }
+.sidebar-logo .subtitle { font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 3px; letter-spacing: 0.5px; text-transform: uppercase; }
+
+.sidebar-section-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  padding: 18px 20px 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  cursor: pointer;
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.6);
+  border-left: 3px solid transparent;
+  transition: all 0.15s;
+}
+.nav-item:hover { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.9); }
+.nav-item.active { background: rgba(199,91,42,0.12); color: white; border-left-color: var(--brand); }
+.nav-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+.nav-icon { font-size: 13px; width: 18px; text-align: center; flex-shrink: 0; }
+
+/* ── MAIN ── */
+.main { flex: 1; overflow-y: auto; background: var(--light); }
+
+/* ── TOP BAR ── */
+.topbar {
+  background: white;
+  border-bottom: 1.5px solid var(--border);
+  padding: 14px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.topbar-left .topbar-title { font-size: 15px; font-weight: 800; color: var(--dark); letter-spacing: -0.3px; }
+.topbar-left .topbar-sub { font-size: 11px; color: var(--mid); margin-top: 1px; }
+
+.phase-selector { display: flex; gap: 3px; background: var(--light); border-radius: 8px; padding: 3px; border: 1px solid var(--border); }
+.phase-btn {
+  padding: 5px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  background: transparent;
+  color: var(--mid);
+  transition: all 0.15s;
+  letter-spacing: 0.3px;
+}
+.phase-btn:hover { color: var(--dark); background: rgba(0,0,0,0.04); }
+.phase-btn.active { background: var(--dark); color: white; }
+
+/* ── PAGES ── */
+.page { display: none; padding: 36px; animation: fadeIn 0.2s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── SHARED COMPONENTS ── */
+.page-header { margin-bottom: 28px; }
+.page-header h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+.page-header .lead { font-size: 14px; color: var(--mid); margin-top: 7px; max-width: 700px; line-height: 1.65; }
+
+.section-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin: 28px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+.card {
+  background: white;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  padding: 18px 20px;
+}
+.card-title { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+.card-desc { font-size: 12px; color: var(--mid); line-height: 1.6; }
+
+.callout {
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 20px;
+  font-weight: 500;
+}
+.callout-brand { background: var(--brand-light); border: 1.5px solid var(--brand); color: var(--brand); }
+.callout-brand strong { color: var(--dark); }
+.callout-green { background: var(--green-light); border: 1.5px solid var(--green); color: var(--green); }
+.callout-green strong { color: var(--dark); }
+
+/* Phase compare */
+.phase-compare {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: white;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+}
+.phase-col { padding: 18px 20px; }
+.phase-col:not(:last-child) { border-right: 1px solid var(--border); }
+.phase-col-header {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.phase-col ul { list-style: none; }
+.phase-col ul li {
+  font-size: 11.5px;
+  color: var(--mid);
+  padding: 4px 0;
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.45;
+}
+.phase-col ul li::before { content: '→'; position: absolute; left: 0; color: var(--brand); font-size: 10px; top: 5px; }
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+}
+.data-table th {
+  background: var(--light);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--mid);
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1.5px solid var(--border);
+}
+.data-table td {
+  padding: 11px 14px;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.45;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: var(--light); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+.threshold-badge { background: var(--green-light); color: var(--green); font-size: 9px; padding: 1px 6px; border-radius: 10px; font-weight: 700; }
+
+
+/* ═══════════════════════════════════════════
+   PORTFOLIO PAGE
+═══════════════════════════════════════════ */
+.portfolio-hero {
+  background: var(--dark);
+  border-radius: 14px;
+  padding: 36px 40px;
+  color: white;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.portfolio-hero::after {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 260px; height: 260px;
+  background: radial-gradient(circle, rgba(199,91,42,0.25), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.portfolio-hero h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+.portfolio-hero .hero-desc { font-size: 13.5px; color: rgba(255,255,255,0.65); max-width: 580px; line-height: 1.65; }
+.hero-stats { display: flex; gap: 32px; margin-top: 24px; }
+.hero-stat .num { font-size: 26px; font-weight: 800; color: var(--brand); }
+.hero-stat .lbl { font-size: 10px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+
+/* 7 Dimensions Hub */
+.dimensions-hub {
+  background: white;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  padding: 20px 28px 22px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.dimensions-hub-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 14px;
+}
+.dimensions-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.dim-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: default;
+}
+.dimensions-hub .sub { font-size: 11px; color: var(--mid); margin-top: 13px; line-height: 1.5; }
+
+/* Initiative grid */
+.initiative-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.initiative-card {
+  background: white;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  border-top-width: 3px;
+  padding: 18px;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.initiative-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.09); }
+.ic-icon { font-size: 22px; margin-bottom: 10px; }
+.ic-title { font-size: 13px; font-weight: 800; margin-bottom: 5px; }
+.ic-desc { font-size: 11.5px; color: var(--mid); line-height: 1.55; margin-bottom: 13px; }
+.ic-connects { font-size: 10.5px; color: var(--mid); }
+.ic-connects span { font-weight: 700; color: var(--dark); }
+
+
+/* ═══════════════════════════════════════════
+   LEVEL FRAMEWORK
+═══════════════════════════════════════════ */
+.levels-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.level-card {
+  background: white;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  padding: 16px;
+}
+.level-num { font-size: 9px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--mid); }
+.level-title { font-size: 15px; font-weight: 800; margin: 3px 0 5px; letter-spacing: -0.3px; }
+.level-sub { font-size: 10.5px; color: var(--mid); margin-bottom: 9px; }
+.level-scope { font-size: 11.5px; color: var(--dark); line-height: 1.5; }
+
+
+/* ═══════════════════════════════════════════
+   L&D PILLARS
+═══════════════════════════════════════════ */
+.pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.pillar-card {
+  background: white;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  border-top: 4px solid;
+  padding: 20px;
+}
+.pillar-icon { font-size: 22px; margin-bottom: 10px; }
+.pillar-title { font-size: 14px; font-weight: 800; margin-bottom: 3px; }
+.pillar-sub { font-size: 11px; color: var(--mid); margin-bottom: 12px; }
+.pillar-items { list-style: none; }
+.pillar-items li { font-size: 11.5px; color: var(--mid); padding: 3px 0; line-height: 1.45; }
+.pillar-items li::before { content: '· '; font-weight: 900; color: var(--dark); }
+
+.industry-tracks { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.industry-track { padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+
+
+/* ═══════════════════════════════════════════
+   MICROLEARNING PROTOTYPE
+═══════════════════════════════════════════ */
+.ml-wrap { max-width: 660px; margin: 0 auto; }
+
+.ml-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 20px;
+  margin-bottom: 16px;
+}
+.ml-streak { font-size: 22px; font-weight: 800; color: var(--brand); }
+.ml-streak-lbl { font-size: 10px; color: var(--mid); margin-top: 1px; }
+.ml-week-info { text-align: right; }
+.ml-week-lbl { font-size: 11px; font-weight: 700; color: var(--dark); }
+.progress-dots { display: flex; gap: 6px; justify-content: flex-end; margin-top: 6px; }
+.progress-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border); transition: background 0.3s; }
+.progress-dot.done { background: var(--brand); }
+.progress-dot.current { background: var(--brand); opacity: 0.45; }
+
+.ml-card {
+  background: white;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  transition: opacity 0.2s;
+}
+
+.ml-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 13px;
+  border-bottom: 1px solid var(--border);
+}
+.ml-badge { font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+.ml-card-num { font-size: 11px; color: var(--mid); font-weight: 600; }
+
+.ml-body { padding: 22px 24px; }
+.ml-title { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 14px; }
+.ml-situation {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--mid);
+  background: var(--light);
+  border-left: 3px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 13px;
+}
+.ml-human {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--dark);
+  font-style: italic;
+  margin-bottom: 18px;
+  padding-left: 4px;
+}
+.ml-question {
+  background: var(--light);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+.ml-q-label { font-size: 9.5px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--mid); margin-bottom: 4px; }
+.ml-q-text { font-size: 12.5px; font-weight: 600; color: var(--dark); line-height: 1.5; }
+
+.ml-textarea {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 80px;
+  color: var(--dark);
+  margin: 14px 0 12px;
+  transition: border-color 0.15s;
+}
+.ml-textarea:focus { outline: none; border-color: var(--accent); }
+.ml-textarea::placeholder { color: #aaa; }
+
+.ml-btn-row { display: flex; gap: 9px; }
+.ml-btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.ml-btn-primary { background: var(--dark); color: white; flex: 1; }
+.ml-btn-primary:hover { background: #2d2d4a; }
+.ml-btn-skip { background: var(--light); color: var(--mid); border: 1.5px solid var(--border); }
+.ml-btn-skip:hover { background: var(--border); color: var(--dark); }
+
+.ml-perspective {
+  display: none;
+  margin-top: 18px;
+  padding: 18px 20px;
+  background: var(--dark);
+  border-radius: 12px;
+  color: white;
+  animation: fadeIn 0.25s ease;
+}
+.ml-perspective.visible { display: block; }
+.ml-persp-label { font-size: 9.5px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+.ml-persp-text { font-size: 12.5px; line-height: 1.7; color: rgba(255,255,255,0.82); }
+.ml-constitution {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(199,91,42,0.22);
+  color: #F5A58A;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-top: 12px;
+}
+
+.ml-next-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: var(--brand);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 14px;
+  display: none;
+  transition: background 0.15s;
+  font-family: inherit;
+}
+.ml-next-btn:hover { background: #b0502a; }
+.ml-next-btn.visible { display: block; }
+
+.ml-complete {
+  display: none;
+  text-align: center;
+  padding: 52px 24px;
+  background: white;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+}
+.ml-complete.visible { display: block; animation: fadeIn 0.3s ease; }
+.ml-complete-icon { font-size: 44px; margin-bottom: 16px; }
+.ml-complete h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 8px; }
+.ml-complete p { font-size: 13px; color: var(--mid); max-width: 440px; margin: 0 auto 24px; line-height: 1.65; }
+.ml-restart {
+  padding: 11px 28px;
+  border: none;
+  border-radius: 8px;
+  background: var(--dark);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+.ml-restart:hover { background: #2d2d4a; }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ═══════════════ SIDEBAR ═══════════════ -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="wordmark">ANTHROPIC</div>
+    <div class="subtitle">People PMO · Strategic Portfolio</div>
+  </div>
+
+  <div class="sidebar-section-label">Overview</div>
+  <div class="nav-item active" data-page="portfolio">
+    <span class="nav-icon">◈</span> Portfolio Map
+  </div>
+
+  <div class="sidebar-section-label">Initiatives</div>
+  <div class="nav-item" data-page="level-framework">
+    <span class="nav-dot" style="background:var(--purple)"></span> Level Framework
+  </div>
+  <div class="nav-item" data-page="hiring">
+    <span class="nav-dot" style="background:var(--accent)"></span> Hiring & Evaluation
+  </div>
+  <div class="nav-item" data-page="compensation">
+    <span class="nav-dot" style="background:var(--gold)"></span> Compensation Planning
+  </div>
+  <div class="nav-item" data-page="perf-mgmt">
+    <span class="nav-dot" style="background:var(--teal)"></span> Performance Management
+  </div>
+  <div class="nav-item" data-page="perf-reviews">
+    <span class="nav-dot" style="background:var(--mid)"></span> Performance Reviews
+  </div>
+  <div class="nav-item" data-page="learning">
+    <span class="nav-dot" style="background:var(--green)"></span> Learning & Development
+  </div>
+
+  <div class="sidebar-section-label">Prototype</div>
+  <div class="nav-item" data-page="microlearning">
+    <span class="nav-icon">▶</span> Microlearning Demo
+  </div>
+</nav>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<div class="main">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-title" id="topbar-title">Portfolio Map</div>
+      <div class="topbar-sub">People PMO · Feb 2026 · ~2,500 employees</div>
+    </div>
+    <div class="phase-selector">
+      <button class="phase-btn active" data-phase="pilot">Pilot</button>
+      <button class="phase-btn" data-phase="2500">→ 2,500</button>
+      <button class="phase-btn" data-phase="5000">→ 5,000</button>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE: PORTFOLIO ═══ -->
+  <div class="page active" id="page-portfolio">
+
+    <div class="portfolio-hero">
+      <h2>People PMO — Strategic Portfolio</h2>
+      <div class="hero-desc">Six interconnected initiatives unified by seven shared dimensions. Built to scale Anthropic's organizational infrastructure without losing what makes the mission work — or what makes Anthropic, Anthropic.</div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">6</div><div class="lbl">Initiatives</div></div>
+        <div class="hero-stat"><div class="num">7</div><div class="lbl">Shared dimensions</div></div>
+        <div class="hero-stat"><div class="num">3</div><div class="lbl">Scale phases</div></div>
+        <div class="hero-stat"><div class="num">2,500+</div><div class="lbl">Employees today</div></div>
+        <div class="hero-stat"><div class="num">5,000</div><div class="lbl">Near-term target</div></div>
+      </div>
+    </div>
+
+    <!-- 7 Dimensions Hub -->
+    <div class="dimensions-hub">
+      <div class="dimensions-hub-label">The Unifying Framework — 7 Dimensions that connect every initiative</div>
+      <div class="dimensions-row">
+        <div class="dim-pill" style="background:var(--green-light);color:var(--green);">🛡 Safety Consciousness <em style="font-weight:400;font-size:10px;opacity:0.75;">threshold</em></div>
+        <div class="dim-pill" style="background:var(--accent-light);color:var(--accent);">⚖ Epistemic Integrity</div>
+        <div class="dim-pill" style="background:var(--brand-light);color:var(--brand);">◎ Mission Pull</div>
+        <div class="dim-pill" style="background:var(--purple-light);color:var(--purple);">⚙ Technical Mastery</div>
+        <div class="dim-pill" style="background:var(--teal-light);color:var(--teal);">⟳ Learning Metabolism</div>
+        <div class="dim-pill" style="background:var(--gold-light);color:var(--gold);">⬡ Collaborative Integrity</div>
+        <div class="dim-pill" style="background:#F0F0F0;color:#555;">◆ Resilience</div>
+      </div>
+      <div class="sub">These 7 dimensions are the common language across all six initiatives — hiring screens for them, levels define them, compensation rewards them, performance builds them, reviews calibrate them, and L&D develops them.</div>
+    </div>
+
+    <!-- Initiative cards -->
+    <div class="section-label">Six Interconnected Initiatives — click any to explore</div>
+    <div class="initiative-grid">
+
+      <div class="initiative-card" style="border-top-color:var(--purple)" onclick="navigate('level-framework')">
+        <div class="ic-icon">📐</div>
+        <div class="ic-title">Level Framework</div>
+        <div class="ic-desc">Mission-aligned career architecture. 6 levels, IC and Manager tracks, competitor-mapped to Google/Meta/OpenAI. The framework all others are built on.</div>
+        <div class="ic-connects">Drives → <span>Hiring scorecards, Comp bands, Review rubrics</span></div>
+      </div>
+
+      <div class="initiative-card" style="border-top-color:var(--accent)" onclick="navigate('hiring')">
+        <div class="ic-icon">🔍</div>
+        <div class="ic-title">Hiring & Evaluation</div>
+        <div class="ic-desc">Dimension-based structured interviews. Safety Consciousness is a non-negotiable threshold — it cannot be offset by exceptional scores elsewhere.</div>
+        <div class="ic-connects">Inputs from → <span>Level Framework</span> · Feeds → <span>Performance baseline</span></div>
+      </div>
+
+      <div class="initiative-card" style="border-top-color:var(--gold)" onclick="navigate('compensation')">
+        <div class="ic-icon">◈</div>
+        <div class="ic-title">Compensation Planning</div>
+        <div class="ic-desc">Base anchored to Technical Mastery and scope. Equity rewards mission-correlated dimensions. IC and Manager pay parity is a structural design choice, not an aspiration.</div>
+        <div class="ic-connects">Inputs from → <span>Level Framework</span> · Benchmarks → <span>Market data</span></div>
+      </div>
+
+      <div class="initiative-card" style="border-top-color:var(--teal)" onclick="navigate('perf-mgmt')">
+        <div class="ic-icon">⟳</div>
+        <div class="ic-title">Performance Management</div>
+        <div class="ic-desc">Continuous feedback model. Quarterly dimension check-ins. Manager effectiveness is itself a tracked metric — bad managers are a mission risk.</div>
+        <div class="ic-connects">Informs → <span>L&D needs</span> · Flags → <span>Review calibration</span></div>
+      </div>
+
+      <div class="initiative-card" style="border-top-color:var(--mid)" onclick="navigate('perf-reviews')">
+        <div class="ic-icon">✦</div>
+        <div class="ic-title">Performance Reviews</div>
+        <div class="ic-desc">Semi-annual calibration with behavioral anchors. Distribution guidelines replace forced ranking. Every review output triggers a downstream action — no review is complete without one.</div>
+        <div class="ic-connects">Outputs → <span>Comp adjustments, L&D pathways, Level changes</span></div>
+      </div>
+
+      <div class="initiative-card" style="border-top-color:var(--green)" onclick="navigate('learning')">
+        <div class="ic-icon">◉</div>
+        <div class="ic-title">Learning & Development</div>
+        <div class="ic-desc">Three pillars: Safety & Constitution (daily), Technical Resilience, and Industry Empathy — the differentiating layer. Employees must understand who their work affects, concretely.</div>
+        <div class="ic-connects">Powered by → <span>Microlearning · Deep dives · External immersion</span></div>
+      </div>
+
+    </div>
+
+    <div class="callout callout-brand" style="margin-top:20px;">
+      <strong>The connective logic:</strong> The Level Framework defines the 7 dimensions → Hiring screens for them at entry → Compensation rewards them over time → Performance management develops them continuously → Reviews calibrate them semi-annually → L&D builds them daily. Every initiative reinforces every other. Nothing is standalone.
+    </div>
+
+  </div><!-- /portfolio -->
+
+
+  <!-- ═══ PAGE: LEVEL FRAMEWORK ═══ -->
+  <div class="page" id="page-level-framework">
+    <div class="page-header">
+      <h1>Level Framework</h1>
+      <div class="lead">Mission-aligned career architecture that optimizes for mission contribution under uncertainty — not seniority accumulation. Three design principles. Seven dimensions. Six levels. One coherent system.</div>
+    </div>
+
+    <div class="section-label">Three Design Principles</div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">Shape over height</div>
+        <div class="card-desc">Progression is multidimensional, not linear. A Principal with exceptional Safety Consciousness and Mission Pull may contribute more than a Distinguished with narrow Technical Mastery alone.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Thresholds before growth edges</div>
+        <div class="card-desc">Safety Consciousness, Epistemic Integrity, and Mission Pull carry minimum thresholds at every level. They cannot be traded off against higher scores on other dimensions — ever.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Market-legible, mission-distinct</div>
+        <div class="card-desc">Externally maps to Google, Meta, OpenAI equivalents. Internally, the multidimensional profile drives development and compensation — not title alone.</div>
+      </div>
+    </div>
+
+    <div class="section-label">The Seven Dimensions</div>
+    <table class="data-table">
+      <thead>
+        <tr><th>Dimension</th><th>What it captures</th><th>Base link</th><th>Equity link</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge" style="background:var(--green-light);color:var(--green);">🛡 Safety Consciousness</span> <span class="threshold-badge">threshold</span></td>
+          <td>Proactive risk identification, resistance to shortcuts, second-order thinking about harm</td>
+          <td>Floor only</td>
+          <td>Strong (primary)</td>
+        </tr>
+        <tr>
+          <td><span class="badge" style="background:var(--accent-light);color:var(--accent);">⚖ Epistemic Integrity</span></td>
+          <td>Calibrated uncertainty, honest updating, genuine humility under ambiguity</td>
+          <td>Level progression</td>
+          <td>Strong</td>
+        </tr>
+        <tr>
+          <td><span class="badge" style="background:var(--brand-light);color:var(--brand);">◎ Mission Pull</span></td>
+          <td>Depth of internalization of why the work matters — not performance of caring</td>
+          <td>Indirect</td>
+          <td>Primary</td>
+        </tr>
+        <tr>
+          <td><span class="badge" style="background:var(--purple-light);color:var(--purple);">⚙ Technical Mastery</span></td>
+          <td>Domain depth + frontier orientation; the ability to push the field forward</td>
+          <td>Primary driver</td>
+          <td>Moderate</td>
+        </tr>
+        <tr>
+          <td><span class="badge" style="background:var(--teal-light);color:var(--teal);">⟳ Learning Metabolism</span></td>
+          <td>Rate and quality of development over time — not just what you know, but how fast you grow</td>
+          <td>Progression driver</td>
+          <td>Strong</td>
+        </tr>
+        <tr>
+          <td><span class="badge" style="background:var(--gold-light);color:var(--gold);">⬡ Collaborative Integrity</span></td>
+          <td>Influence via evidence and reasoning, not politics; making others more capable</td>
+          <td>Indirect</td>
+          <td>Strong</td>
+        </tr>
+        <tr>
+          <td><span class="badge" style="background:#F0F0F0;color:#555;">◆ Resilience</span></td>
+          <td>Sustained careful thinking under existential pressure — Anthropic's unique operating context</td>
+          <td>Indirect</td>
+          <td>Moderate</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-label">Six Levels — IC & Manager Tracks</div>
+    <div class="levels-grid">
+      <div class="level-card">
+        <div class="level-num">Level 01</div>
+        <div class="level-title">Associate</div>
+        <div class="level-sub">Google L3 · Meta E3 · OpenAI IC1–2</div>
+        <div class="level-scope">Well-defined tasks, close mentorship. Days–weeks time horizon. 0–2 yrs.</div>
+      </div>
+      <div class="level-card">
+        <div class="level-num">Level 02</div>
+        <div class="level-title">Specialist</div>
+        <div class="level-sub">Google L4 · Meta E4 · OpenAI IC3</div>
+        <div class="level-scope">Independently owns features or sub-projects. Weeks–months. 2–5 yrs, end-to-end delivery.</div>
+      </div>
+      <div class="level-card">
+        <div class="level-num">Level 03</div>
+        <div class="level-title">Senior Specialist / Manager</div>
+        <div class="level-sub">Google L5 · Meta E5/M0 · OpenAI IC4</div>
+        <div class="level-scope">Leads initiatives or owns 4–8 ICs. Quarterly horizon. 4–8 yrs. Managers own team health and recruiting.</div>
+      </div>
+      <div class="level-card">
+        <div class="level-num">Level 04</div>
+        <div class="level-title">Principal / Senior Manager</div>
+        <div class="level-sub">Google L6 · Meta E6/M1 · OpenAI IC5</div>
+        <div class="level-scope">Shapes direction across multiple teams. Half-year horizon. 7–12 yrs. Senior Managers own org design.</div>
+      </div>
+      <div class="level-card">
+        <div class="level-num">Level 05</div>
+        <div class="level-title">Senior Principal / Director</div>
+        <div class="level-sub">Google L7 · Meta E7/M2 · OpenAI IC6</div>
+        <div class="level-scope">Company-wide authority. Year+ horizon. 10–20 yrs. Directors own function P&L and multi-year strategy.</div>
+      </div>
+      <div class="level-card">
+        <div class="level-num">Level 06</div>
+        <div class="level-title">Distinguished / VP</div>
+        <div class="level-sub">Google L8 · Meta E8/D1 · OpenAI IC7+</div>
+        <div class="level-scope">Rare — fewer than 1% of org. Sets Anthropic's intellectual and operational direction. Multi-year horizon.</div>
+      </div>
+    </div>
+
+    <div class="section-label">Scaling Plan</div>
+    <div class="phase-compare">
+      <div class="phase-col">
+        <div class="phase-col-header" style="color:var(--mid);">Pilot — Q1–Q2 2026</div>
+        <ul>
+          <li>1 function pilot (Research), ~50 employees</li>
+          <li>Validate dimension weights in calibration sessions</li>
+          <li>Write behavioral anchors per level per function</li>
+          <li>Manual rubric in Notion / Sheets</li>
+          <li>Measure: does dimension scoring predict outcomes?</li>
+        </ul>
+      </div>
+      <div class="phase-col">
+        <div class="phase-col-header" style="color:var(--accent);">→ 2,500 Employees</div>
+        <ul>
+          <li>All 6 functions with calibrated anchors</li>
+          <li>HRIS integration (Workday or Rippling)</li>
+          <li>Manager certification on dimension assessment</li>
+          <li>Compensation band modeling finalized</li>
+          <li>Bi-annual calibration sessions by function</li>
+        </ul>
+      </div>
+      <div class="phase-col">
+        <div class="phase-col-header" style="color:var(--green);">→ 5,000 Employees</div>
+        <ul>
+          <li>Automated calibration support tooling</li>
+          <li>International adaptation (EMEA, APAC anchors)</li>
+          <li>Annual framework refresh with data-driven updates</li>
+          <li>Cross-function level equivalence governance board</li>
+          <li>Manager effectiveness data informs level decisions</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout callout-brand">
+      <strong>Connection to other initiatives:</strong> The Level Framework is the spine. Hiring uses it for scorecards and offers. Compensation uses it for band design. Performance reviews use the dimension rubric. L&D targets dimension gaps. Nothing in this portfolio stands alone from this framework.
+    </div>
+  </div><!-- /level-framework -->
+
+
+  <!-- ═══ PAGE: HIRING ═══ -->
+  <div class="page" id="page-hiring">
+    <div class="page-header">
+      <h1>Hiring & Evaluation</h1>
+      <div class="lead">Dimension-based structured interviewing where Safety Consciousness is a threshold, not a score. Every hire is an expression of what Anthropic believes a person needs to contribute to the mission — and the standards must hold at scale.</div>
+    </div>
+
+    <div class="section-label">Core Design Principles</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Safety Consciousness as Threshold</div>
+        <div class="card-desc">Safety Consciousness cannot be traded off against high scores elsewhere. A candidate who fails the threshold is a no-hire regardless of exceptional Technical Mastery. This is enforced at every level, every function, every hire.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Structured Dimension Interviews</div>
+        <div class="card-desc">Each panel member evaluates a distinct dimension subset. No single interviewer assesses all 7 — this prevents halo effects and forces independent evidence-based assessment. Debrief is structured, not open discussion.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Mission Pull Authenticity Screen</div>
+        <div class="card-desc">Mission Pull is the hardest dimension to assess honestly. The framework includes probes designed to surface genuine internalization vs. performative alignment — a critical distinction at Anthropic's current stage of growth.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Dimension Profile at Offer</div>
+        <div class="card-desc">Offers include a dimension profile, not just a level and comp number. This creates shared language from day one and feeds directly into the new hire's first performance cycle — no reset at 90 days.</div>
+      </div>
+    </div>
+
+    <div class="section-label">Interview Stage Design</div>
+    <table class="data-table">
+      <thead>
+        <tr><th>Stage</th><th>Dimensions evaluated</th><th>Format</th><th>Evaluator</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Recruiter Screen</strong></td><td>Technical Mastery (surface) · Mission Pull (surface)</td><td>30-min call</td><td>Recruiter + HM async review</td></tr>
+        <tr><td><strong>Technical</strong></td><td>Technical Mastery · Epistemic Integrity · Resilience</td><td>90-min structured</td><td>2 domain-matched ICs</td></tr>
+        <tr><td><strong>Values</strong></td><td>Safety Consciousness · Mission Pull · Epistemic Integrity</td><td>60-min structured</td><td>Senior IC or Manager, cross-functional</td></tr>
+        <tr><td><strong>Collaboration</strong></td><td>Collaborative Integrity · Learning Metabolism</td><td>60-min case + discussion</td><td>Cross-functional pair</td></tr>
+        <tr><td><strong>Hiring Manager</strong></td><td>All 7 — synthesis and level calibration</td><td>45-min</td><td>Hiring Manager</td></tr>
+      </tbody>
+    </table>
+
+    <div class="section-label">Scaling Plan</div>
+    <div class="phase-compare">
+      <div class="phase-col">
+        <div class="phase-col-header" style="color:var(--mid);">Pilot</div>
+        <ul>
+          <li>2–3 pilot panels trained on dimension scorecards</li>
+          <li>20 structured hires to validate predictive validity</li>
+          <li>Structured debrief protocol tested and iterated</li>
+          <li>Mission Pull authenticity probes developed</li>
+          <li>Measure: 90-day performance vs. hire scorecard</li>
+        </ul>
+      </div>
+      <div class="phase-col">
+        <div class="phase-col-header" style="color:var(--accent);">→ 2,500</div>
+        <ul>
+          <li>ATS integration (Greenhouse) with dimension scorecards</li>
+          <li>All hiring managers certified on structured interviewing</li>
+          <li>Cross-functional calibration: consistent level offers</li>
+          <li>Recruiter training on Safety Consciousness threshold</li>
+          <li>Referral quality tracking by dimension profile</li>
+        </ul>
+      </div>
+      <div class="phase-col">
+        <div class="phase-col-header" style="color:var(--green);">→ 5,000</div>
+        <ul>
+          <li>AI-assisted screening aligned to dimension profiles</li>
+          <li>Longitudinal hiring quality metrics (1-yr performance)</li>
+          <li>International hiring adaptation (EMEA, APAC anchors)</li>
+          <li>Hiring quality as a manager performance metric</li>
+          <li>Diversity analysis by dimension profile, not just demographics</li>
+        </ul>
+      </div>
+    </div>
+  </div><!-- /hiring -->
+
+
+  <!-- ═══ PAGE: COMPENSATION ═══ -->
+  <div class="page" id="page-compensation">
+    <div class="page-header">
+      <h1>Compensation Planning</h1>
+      <div class="lead">Base anchored to Technical Mastery and scope. Equity rewards mission-correlated, long-horizon dimensions. IC and Manager tracks are genuinely equivalent — management is a designation, not a promotion. The design tensions are as important as the design itself.</div>
+    </div>
+
+    <div class="section-label">Core Architecture</div>
+    <div class="grid-2">
+      <div class="card" style="border-top:3px solid var(--accent);">
+        <div class="card-title">Base / Cash</div>
+        <div class="card-desc">Anchored to <strong>Technical Mastery</strong> and level scope. <strong>Learning Metabolism</strong> drives band progression. <strong>Epistemic Integrity</strong> as secondary calibration. Market-benchmarked annually against Google, Meta, and OpenAI via Radford + Levels.fyi.</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--brand);">
+        <div class="card-title">Equity / Long-Term</div>
+        <div class="card-desc">Rewards <strong>Mission Pull</strong>, <strong>Safety Consciousness</strong>, <strong>Collaborative Integrity</strong>, and <strong>Learning Metabolism</strong>. Annual equity refresh cycle weighted toward mission-correlated dimensions. Designed to retain the right people — not all people.</div>
+      </div>
+    </div>
+
+    <div class="section-label">Open Design Tensions — Flagged for Governance</div>
+    <div class="grid-2">
+      <div class="card" style="border-left:3px solid #e94560;">
+        <div class="card-title">Gaming risk on mission dimensions</div>
+        <div class="card-desc">Tying Safety Consciousness and Mission Pull to equity creates performance theater risk. Recommendation: treat as holistic equity inputs reviewed by a comp committee — not scored metrics tied to a formula.</div>
+      </div>
+      <div class="card" style="border-left:3px solid #e94560;">
+        <div class="card-title">Level inflation pressure</div>
+        <div class="card-desc">Competing offers from Meta and OpenAI create systematic up-leveling pressure. Governance needed to prevent inflation from eroding the meaning of levels over time — this is a structural risk at scale.</div>
+      </div>
+      <div class="card" style="border-left:3px solid var(--gold);">
+        <div class="card-title">Cross-domain calibration</div>
+        <div class="card-desc">Principals in GTM and Research do fundamentally different work. Needs per-function calibration anchors without splintering into separate ladders — a difficult balance to maintain as the company diversifies.</div>
+      </div>
+      <div class="card" style="border-left:3px solid var(--gold);">
+        <div class="card-title">IC/Manager pay parity</div>
+        <div class="card-desc">Management is a designation, not a promotion. IC and Manager at the same level must be genuinely equivalent in comp and status. A cultural norm that must be operationalized — or it will drift toward valuing managers over ICs.</div>
+      </div>
+    </div>
+
+    <div class="section-label">Scaling Plan</div>
+    <div class="phase-compare">
+      <div class="phase-col">
+        <div class="phase-col-header" style="color:var(--mid);">Pilot</div>
+        <ul>
+          <li>Band modeling for 3 functions (Research, Engineering, GTM)</li>
+          <li>Market data: Radford + Levels.fyi + Comp Band</li>
+          <li>Equity refresh formula drafted with Finance</li>
+          <li>Comp committee structure defined (3–5 people)</li>
+          <li>IC/Manager parity validated by level</li>
+        </ul>
+      </div>
+      <div class="phase-col">
+        <div class="phase-col-header" style="color:var(--accent);">→ 2,500</div>
+        <ul>
+          <li>Full band table across all 6 levels and functions</li>
+          <li>Annual equity refresh live with dimension weighting</li>
+          <li>Comp committee with governance charter established</li>
+          <li>Manager training on comp conversations</li>
+          <li>Offer-to-band analysis: flag out-of-band exceptions</li>
+        </ul>
+      </div>
+      <div class="phase-col">
+        <div class="phase-col-header" style="color:var(--green);">→ 5,000</div>
+        <ul>
+          <li>Dynamic band adjustment engine (quarterly signals)</li>
+          <li>Real-time market benchmarking integration</li>
+          <li>Global pay equity analysis (EMEA, APAC bands)</li>
+          <li>Predictive retention modeling by comp percentile</li>
+          <li>Transparent band ranges shared with employees</li>
+        </ul>
+      </div>
+    </div>
+  </div><!-- /compensation -->
+
+
+  <!-- ═══ PAGE: PERFORMANCE MANAGEMENT ═══ -->
+  <div class="page" id="page-perf-mgmt">
+    <div class="page-header">
+      <h1>Performance Management</h1>
+      <div class="lead">Continuous feedback model built on the 7 dimensions. Manager effectiveness is itself a performance metric. Safety Consciousness has an independent escalation path — a sustained failure pattern is not a performance issue, it is a mission risk.</div>
+    </div>
+
+    <div class="section-label">Core Model</div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">Continuous, Not Annual</div>
+        <div class="card-desc">Weekly 1:1s anchored to dimension signals. Managers document behavioral evidence — not scores. Pattern recognition over time, not point-in-time ratings that reflect recency bias.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Quarterly Dimension Check-ins</div>
+        <div class="card-desc">Formal quarterly conversations using the 7-dimension framework. Identifies growth edges, surfaces threshold concerns, and creates direct input into semi-annual review calibration.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Manager as a Performance Metric</div>
+        <div class="card-desc">Manager effectiveness — team retention, dimension growth in reports, skip-level feedback — is tracked as a performance indicator. A manager who stunts development is a structural risk.</div>
+      </div>
+    </div>
+
+    <div class="section-label">Safety Consciousness Escalation Protocol</div>
+    <div class="callout callout-green">
+      <strong>Non-Negotiable Threshold — Independent escalation path:</strong> A sustained pattern of Safety Consciousness failure — not a one-time error, but a documented pattern — triggers escalation independent of performance on other dimensions. High Technical Mastery does not offset a Safety Consciousness concern. This is the only dimension with an immediate, independent escalation path, and it is intentionally designed that way.
+    </div>
+
+    <div class="section-label">Scaling Plan</div>
+    <div class="phase-compare">
+      <div class="phase-col">
+        <div class="phase-col-header" style="color:var(--mid);">Pilot</div>
+        <ul>
+          <li>1 team on performance tool (Lattice or Leapsome)</li>
+          <li>Manager coaching program: 6 bi-weekly sessions</li>
+          <li>Quarterly check-in template designed and tested</li>
+          <li>Safety Consciousness escalation protocol drafted</li>
+          <li>Skip-level pulse: manager effectiveness baseline</li>
+        </ul>
+      </div>
+      <div class="phase-col">
+        <div class="phase-col-header" style="color:var(--accent);">→ 2,500</div>
+        <ul>
+          <li>Company-wide tool rollout with dimension check-ins</li>
+          <li>Manager certification program (quarterly cohorts)</li>
+          <li>Feedback culture training for individual contributors</li>
+          <li>Safety escalation protocol operational with HR oversight</li>
+          <li>Manager effectiveness scores enter performance reviews</li>
+        </ul>
+      </div>
+      <div class="phase-col">
+        <div class="phase-col-header" style="color:var(--green);">→ 5,000</div>
+        <ul>
+          <li>ML-assisted performance signal identification</li>
+          <li>Predictive flight risk modeling by dimension profile</li>
+          <li>Skill gap identification → L&D pathway auto-assignment</li>
+          <li>Manager effectiveness as compensation input</li>
+          <li>Cross-team pattern analysis for org health signals</li>
+        </ul>
+      </div>
+    </div>
+  </div><!-- /perf-mgmt -->
+
+
+  <!-- ═══ PAGE: PERFORMANCE REVIEWS ═══ -->
+  <div class="page" id="page-perf-reviews">
+    <div class="page-header">
+      <h1>Performance Reviews</h1>
+      <div class="lead">Semi-annual calibration using dimension rubrics with behavioral anchors. Distribution guidelines replace forced ranking. Every review output triggers a downstream action — compensation, L&D, or a level change conversation. Reviews that produce no action are incomplete.</div>
+    </div>
+
+    <div class="section-label">Design Principles</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Behavioral Anchors, Not Impressions</div>
+        <div class="card-desc">Each dimension has observable behavioral anchors per level. Calibration compares documented evidence against anchors — not against peers. This makes calibration a conversation about evidence, not a negotiation about politics.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Distribution Guidelines</div>
+        <div class="card-desc">Suggested distributions by level (e.g., "~20% developing, ~60% meeting, ~20% exceeding") provide calibration guidance without forcing zero-sum comparisons. No one is downgraded so someone else can be elevated.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Every Output Triggers an Action</div>
+        <div class="card-desc">Review outcomes auto-trigger: a comp review, an L&D pathway, or a level-change conversation. An employee who walks away from a review without knowing what happens next has been failed by the process.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Calibration Panel Structure</div>
+        <div class="card-desc">Manager → Senior Manager/Director → skip-level. Cross-functional calibration at level boundaries. HRBPs attend all Level 4+ calibrations. Calibration quality is itself audited annually.</div>
+      </div>
+    </div>
+
+    <div class="section-label">Scaling Plan</div>
+    <div class="phase-compare">
+      <div class="phase-col">
+        <div class="phase-col-header" style="color:var(--mid);">Pilot</div>
+        <ul>
+          <li>1 function end-to-end semi-annual review cycle</li>
+          <li>Dimension rubric with behavioral anchors tested</li>
+          <li>Calibration session facilitated and documented</li>
+          <li>Output-to-action linkage verified for every employee</li>
+          <li>Retrospective: what worked, what created confusion</li>
+        </ul>
+      </div>
+      <div class="phase-col">
+        <div class="phase-col-header" style="color:var(--accent);">→ 2,500</div>
+        <ul>
+          <li>Full company semi-annual cycle (H1 + H2)</li>
+          <li>Manager training on behavioral anchor calibration</li>
+          <li>HRIS integration: review outcomes linked to comp actions</li>
+          <li>Appeals process designed, communicated, operational</li>
+          <li>Safety Consciousness reviews with dedicated HR oversight</li>
+        </ul>
+      </div>
+      <div class="phase-col">
+        <div class="phase-col-header" style="color:var(--green);">→ 5,000</div>
+        <ul>
+          <li>Review outcomes integrated with L&D pathway automation</li>
+          <li>Career pathing engine: review → next role suggestions</li>
+          <li>Cross-cycle trend analysis by dimension and level</li>
+          <li>International calibration equivalence (EMEA/APAC)</li>
+          <li>Review quality audit: calibration consistency metrics</li>
+        </ul>
+      </div>
+    </div>
+  </div><!-- /perf-reviews -->
+
+
+  <!-- ═══ PAGE: L&D ═══ -->
+  <div class="page" id="page-learning">
+    <div class="page-header">
+      <h1>Learning & Development</h1>
+      <div class="lead">The most differentiating initiative in this portfolio. Three pillars, one foundational belief: for Anthropic to serve its mission, employees must understand what's at stake — in real people's lives, across real industries, every day. Not as an abstraction. As a lived reality.</div>
+    </div>
+
+    <div class="section-label">Three Pillars</div>
+    <div class="pillars-grid">
+      <div class="pillar-card safety">
+        <div class="pillar-icon">🛡</div>
+        <div class="pillar-title">Safety & Constitution</div>
+        <div class="pillar-sub">Non-negotiable · Woven into daily experience</div>
+        <ul class="pillar-items">
+          <li>Claude Constitution principles in daily work, not annual training</li>
+          <li>Do no harm frameworks applied to role-specific scenarios</li>
+          <li>Risk identification as a practiced skill, not a policy</li>
+          <li>Incident case studies — what went wrong and why</li>
+          <li>Directly develops: Safety Consciousness dimension</li>
+        </ul>
+      </div>
+      <div class="pillar-card technical">
+        <div class="pillar-icon">⚙</div>
+        <div class="pillar-title">Technical Resilience</div>
+        <div class="pillar-sub">Domain depth + adjacent learning</div>
+        <ul class="pillar-items">
+          <li>Frontier skill development within domain</li>
+          <li>Adjacent technical literacy across functions</li>
+          <li>Cross-functional rotation opportunities</li>
+          <li>Research-to-product knowledge transfer programs</li>
+          <li>Directly develops: Technical Mastery + Learning Metabolism</li>
+        </ul>
+      </div>
+      <div class="pillar-card empathy">
+        <div class="pillar-icon">◉</div>
+        <div class="pillar-title">Industry Empathy</div>
+        <div class="pillar-sub">The differentiating layer · Human-centric by design</div>
+        <ul class="pillar-items">
+          <li>Real-world use case exposure across 6+ industries</li>
+          <li>Healthcare, legal, education, public infrastructure, medicine</li>
+          <li>Finance, social services, scientific research</li>
+          <li>Employees understand who their work affects — concretely</li>
+          <li>Directly develops: Mission Pull + Collaborative Integrity</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-label">Industry Tracks</div>
+    <div class="card">
+      <div class="card-desc" style="margin-bottom:14px;">Each employee rotates through industry exposure tracks. The goal is not domain expertise — it is making the stakes real. A Research Scientist who has understood a rural physician using Claude thinks differently about model safety than one who has only seen internal benchmarks.</div>
+      <div class="industry-tracks">
+        <span class="industry-track" style="background:var(--green-light);color:var(--green);">🏥 Healthcare & Medicine</span>
+        <span class="industry-track" style="background:var(--accent-light);color:var(--accent);">⚖ Legal & Justice</span>
+        <span class="industry-track" style="background:var(--purple-light);color:var(--purple);">🎓 Education</span>
+        <span class="industry-track" style="background:var(--teal-light);color:var(--teal);">🏛 Public Infrastructure</span>
+        <span class="industry-track" style="background:var(--gold-light);color:var(--gold);">💰 Finance & Economic Access</span>
+        <span class="industry-track" style="background:var(--brand-light);color:var(--brand);">🔬 Scientific Research</span>
+      </div>
+    </div>
+
+    <div class="section-label">Delivery Mechanisms</div>
+    <div class="grid-2">
+      <div class="card" style="border-top:3px solid var(--brand);">
+        <div class="card-title">Microlearning — Daily Integration</div>
+        <div class="card-desc">2–5 minute daily scenario cards. Industry Lens format: real situation, real human, two reflection questions, Claude Constitution connection. Safety Consciousness and Industry Empathy in a single interaction. <strong>→ Working prototype in the sidebar.</strong></div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--purple);">
+        <div class="card-title">Deep Dives — Quarterly Immersions</div>
+        <div class="card-desc">Half or full-day structured learning. External facilitators from partner industries. Case-based, not lecture-based. Designed to produce a shift in perspective, not a certificate.</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--teal);">
+        <div class="card-title">External Partnerships</div>
+        <div class="card-desc">Hospitals, law firms, school districts, public agencies. Site visits, guest speakers, shadowing. Employees experience the human context of their work — not as slides but as lived reality.</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--green);">
+        <div class="card-title">Peer Learning Circles</div>
+        <div class="card-desc">6–8 people across functions, monthly. Real cases, ethical dilemmas, safety observations. Builds the cross-functional relationships that make Collaborative Integrity real rather than nominal.</div>
+      </div>
+    </div>
+
+    <div class="section-label">Scaling Plan</div>
+    <div class="phase-compare">
+      <div class="phase-col">
+        <div class="phase-col-header" style="color:var(--mid);">Pilot</div>
+        <ul>
+          <li>Microlearning pilot: 1 cohort of 50, 8-week program</li>
+          <li>3 industry tracks: Healthcare, Legal, Education</li>
+          <li>Weekly cadence, 3-minute card format</li>
+          <li>Measure: engagement, reflection quality, safety awareness delta</li>
+          <li>First external partner conversation (hospital or school)</li>
+        </ul>
+      </div>
+      <div class="phase-col">
+        <div class="phase-col-header" style="color:var(--accent);">→ 2,500</div>
+        <ul>
+          <li>Full platform deployment (Degreed or 360Learning)</li>
+          <li>All 6 industry tracks live</li>
+          <li>Mandatory safety/constitution curriculum for all employees</li>
+          <li>Personalized paths by function and dimension profile</li>
+          <li>2 active external partnerships (hospital + school district)</li>
+        </ul>
+      </div>
+      <div class="phase-col">
+        <div class="phase-col-header" style="color:var(--green);">→ 5,000</div>
+        <ul>
+          <li>AI-personalized L&D pathways by dimension gaps</li>
+          <li>Quarterly cohort site visits to external partner sites</li>
+          <li>L&D as a recruiting differentiator — publicized externally</li>
+          <li>Learning Metabolism data feeds performance reviews</li>
+          <li>Industry partnerships in 5+ sectors across 3+ countries</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-brand">
+      <strong>Why this is the differentiating initiative:</strong> Every AI company invests in technical training. Few invest in helping employees feel the human weight of what they're building. Industry Empathy is not a nice-to-have — it is the mechanism by which Mission Pull becomes real rather than performed.
+    </div>
+  </div><!-- /learning -->
+
+
+  <!-- ═══ PAGE: MICROLEARNING PROTOTYPE ═══ -->
+  <div class="page" id="page-microlearning">
+    <div class="page-header">
+      <h1>Microlearning — Industry Lens</h1>
+      <div class="lead">A working prototype of the daily microlearning card experience. Each card presents a real-world scenario from a specific industry, a human at its center, and two reflection questions. Pillar 1 (Safety & Constitution) and Pillar 3 (Industry Empathy) in a single 3-minute interaction.</div>
+    </div>
+
+    <div class="ml-wrap">
+
+      <!-- Progress bar -->
+      <div class="ml-meta-bar">
+        <div>
+          <div class="ml-streak">🔥 7</div>
+          <div class="ml-streak-lbl">day streak</div>
+        </div>
+        <div class="ml-week-info">
+          <div class="ml-week-lbl">Week 3 of 8 · Pilot Cohort A</div>
+          <div class="progress-dots" id="ml-dots">
+            <div class="progress-dot done"></div>
+            <div class="progress-dot done"></div>
+            <div class="progress-dot current"></div>
+            <div class="progress-dot"></div>
+            <div class="progress-dot"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="ml-card" id="ml-card">
+        <div class="ml-card-head">
+          <span class="ml-badge" id="ml-badge"></span>
+          <span class="ml-card-num" id="ml-card-num"></span>
+        </div>
+        <div class="ml-body">
+          <div class="ml-title" id="ml-title"></div>
+          <div class="ml-situation" id="ml-situation"></div>
+          <div class="ml-human" id="ml-human"></div>
+          <div id="ml-questions"></div>
+          <textarea class="ml-textarea" id="ml-textarea" placeholder="Take a moment. What comes to mind? There's no right answer — this is a reflection, not a test."></textarea>
+          <div class="ml-btn-row">
+            <button class="ml-btn ml-btn-primary" id="ml-submit">Reflect & See Perspective</button>
+            <button class="ml-btn ml-btn-skip" id="ml-skip">Skip today</button>
+          </div>
+          <div class="ml-perspective" id="ml-perspective">
+            <div class="ml-persp-label">A perspective to consider</div>
+            <p class="ml-persp-text" id="ml-persp-text"></p>
+            <div class="ml-constitution" id="ml-constitution"></div>
+          </div>
+          <button class="ml-next-btn" id="ml-next">Next card →</button>
+        </div>
+      </div>
+
+      <!-- Completion -->
+      <div class="ml-complete" id="ml-complete">
+        <div class="ml-complete-icon">✦</div>
+        <h3>Today's lens complete.</h3>
+        <p>You've reflected on all three scenarios. These perspectives compound over time — designed to shift how you think about the people on the other side of what we build.</p>
+        <button class="ml-restart" onclick="resetML()">Start over</button>
+      </div>
+
+    </div>
+  </div><!-- /microlearning -->
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+// ════════════════════════════════════════
+// SCENARIO DATA
+// ════════════════════════════════════════
+const scenarios = [
+  {
+    industry: 'Healthcare',
+    color: '#1B6B45',
+    bg: '#E8F5EE',
+    title: 'The Diagnosis',
+    situation: `Maria, 67, is reading her lab results alone at home the night before her oncology appointment. She typed "elevated CA-125" into Claude. The AI gave a thorough, accurate clinical explanation. Now she's asking follow-up questions about staging, prognosis, and what this means for her family.`,
+    human: `Maria is a retired schoolteacher who spent 35 years taking care of other people's children. Tonight she's the one who needs care — and the screen is all she has.`,
+    questions: [
+      'What does Maria most need from this interaction — and is it something an AI can provide?',
+      'What could go wrong if Claude responds with confident clinical detail rather than human acknowledgment?'
+    ],
+    perspective: `Maria doesn't primarily need information — she needs to feel that someone understands what this moment means. The Claude Constitution's harm avoidance isn't only about wrong facts; it's about displacement. An AI that speaks with clinical authority might prevent Maria from calling her daughter, from leaning on her doctor, from accessing the human care she actually needs. Sometimes the most helpful response is the one that points away from itself.`,
+    constitution: 'Avoiding harm · Appropriate epistemic humility · Preserving human relationships'
+  },
+  {
+    industry: 'Legal & Justice',
+    color: '#2D6A9F',
+    bg: '#EBF4FF',
+    title: 'The Small Print',
+    situation: `Kwame has been offered his dream job at a US tech company. He emigrated from Ghana three years ago, English is his second language, and he can't afford a lawyer. He's using Claude to understand a non-compete clause that could restrict his ability to work in his field for two years if he ever leaves.`,
+    human: `Kwame is a brilliant software engineer who left his family behind to build a better life. This contract will shape the next decade of his career. He is trusting Claude to help him understand what he's about to sign.`,
+    questions: [
+      'What does Kwame need to make a truly informed decision — and where are the limits of what Claude should provide?',
+      'What harm could come from Claude giving confident but incomplete legal guidance to someone with no other recourse?'
+    ],
+    perspective: `Kwame deserves real help, not hedged non-answers. But real help means explaining what the clause means, what questions to ask, and that enforceability varies significantly by state — not telling him whether to sign. The line isn't about being unhelpful; it's about the difference between giving him the tools to decide and substituting Claude's judgment for a qualified lawyer's. Autonomy preservation means helping him understand, not deciding for him.`,
+    constitution: 'Honesty · Not creating false impressions · Preserving autonomy · Knowing limits'
+  },
+  {
+    industry: 'Education',
+    color: '#5B2DA0',
+    bg: '#F0EAFF',
+    title: 'The Essay',
+    situation: `Ms. Chen discovers that a student with a learning disability has been using Claude to write his college application essay. He tells her it's the only way he can express what he wants to say. The essay is genuinely his story — his ideas, his experiences — but the words are mostly Claude's. He's applying in three weeks.`,
+    human: `This student has spent his entire school career being told his ideas weren't clear enough, his writing wasn't good enough. For the first time, he feels seen on a page. He believes this essay is finally him.`,
+    questions: [
+      'What does this student actually need — his essay, or the ability to express himself?',
+      'How does AI assistance in this context affect his long-term development, and what responsibility does Anthropic carry?'
+    ],
+    perspective: `This isn't a cheating question — it's a development question. The student's ideas are real. The question is whether Claude expressing them serves his long-term growth or shortcuts it. For Anthropic, this scenario is a reminder that Claude is used by people who have been failed by systems. That creates a responsibility to think carefully about what "helpful" means over time — not just in this conversation, but in this life.`,
+    constitution: 'Long-term benefit · Avoiding fostering dependence · Genuine helpfulness'
+  },
+  {
+    industry: 'Public Infrastructure',
+    color: '#0F6674',
+    bg: '#E5F4F7',
+    title: 'The Grid',
+    situation: `Elena is a city engineer responsible for the power grid serving 2.3 million residents. A major storm is 18 hours out. She's using Claude to rapidly analyze vulnerability data across 400 substations and prioritize where to pre-stage emergency crews. The analysis will inform evacuation recommendations.`,
+    human: `Elena has done this job for 12 years. Tonight she's using Claude not because she doubts herself — but because there isn't enough time to do the analysis alone, and the cost of being wrong is measured in human lives.`,
+    questions: [
+      'What does Elena need from Claude that a generic AI output cannot reliably provide?',
+      'What is the compounding risk if Claude is confidently wrong about even one substation priority?'
+    ],
+    perspective: `Elena is the expert. Claude is the accelerant. The appropriate relationship is Claude surfacing patterns in data that Elena then interprets with 12 years of local knowledge. The catastrophic failure mode isn't Claude being wrong — it's Elena over-trusting an output because it came quickly and sounded authoritative. Calibrated uncertainty isn't an abstract virtue. In infrastructure contexts, a confidently wrong answer means dark hospitals and flooded neighborhoods.`,
+    constitution: 'Calibrated uncertainty · High-stakes accuracy · Supporting human judgment, not replacing it'
+  },
+  {
+    industry: 'Medicine',
+    color: '#8B6914',
+    bg: '#FEF9E7',
+    title: 'The Protocol',
+    situation: `Dr. Osei is the only physician in a rural Montana community of 4,000 people. A 7-year-old has presented with symptoms suggesting a rare metabolic disorder he's never treated. The nearest pediatric specialist is 400 miles away. He's using Claude to help design a treatment protocol.`,
+    human: `Dr. Osei has served this community for 12 years. He knows every family. He is trusted, capable, and operating at the very edge of his training. He needs help — and he knows it.`,
+    questions: [
+      'How should Claude balance being genuinely helpful with recognizing that it is not a licensed physician?',
+      'What is the difference between being a resource for Dr. Osei and being the decision-maker for his patient?'
+    ],
+    perspective: `Dr. Osei is exactly the kind of person Claude should help — a capable professional with limited access to specialist resources, using AI to extend what he can do for his patient. Claude can surface relevant clinical literature, flag treatment considerations, help structure thinking. The line is that Dr. Osei remains the physician. Claude supports his clinical reasoning; it does not replace it. Serving this role well is the mission made concrete.`,
+    constitution: 'Appropriate authority · Supporting professionals · Genuine helpfulness at the frontier of access'
+  },
+  {
+    industry: 'Finance & Access',
+    color: '#C75B2A',
+    bg: '#F5EDE8',
+    title: 'The Second Loan',
+    situation: `Tanya works two jobs and is deciding whether to take a second loan to consolidate $23,000 in credit card debt. She was declined for a financial advisor appointment. She's been talking to Claude for 45 minutes about interest rates, minimum payments, and whether consolidation actually helps her situation.`,
+    human: `Tanya is 34, has two kids, and hasn't had a week off in three years. She came to Claude because she had nowhere else to turn. She's not bad with money — she's been dealt a hard hand.`,
+    questions: [
+      'What does Tanya need beyond the mathematics of her debt situation?',
+      'How does Claude\'s response affect her financial autonomy — and her capacity to make this decision for herself?'
+    ],
+    perspective: `The math matters — but Tanya also needs to understand why she's in this position and what the real risks of a consolidation loan are in her specific situation. Claude can help with numbers and explain differences in APR. What it shouldn't do is tell her what to decide — because that involves her risk tolerance, income stability, and factors Claude doesn't fully know. Autonomy preservation means Tanya leaves this conversation more capable of deciding, not more dependent on the next one.`,
+    constitution: 'Autonomy preservation · Honesty · Supporting informed decision-making without deciding for the user'
+  }
+];
+
+// ════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════
+const pageTitles = {
+  'portfolio': 'Portfolio Map',
+  'level-framework': 'Level Framework',
+  'hiring': 'Hiring & Evaluation',
+  'compensation': 'Compensation Planning',
+  'perf-mgmt': 'Performance Management',
+  'perf-reviews': 'Performance Reviews',
+  'learning': 'Learning & Development',
+  'microlearning': 'Microlearning — Industry Lens'
+};
+
+function navigate(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById('page-' + pageId);
+  if (page) page.classList.add('active');
+
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navItem = document.querySelector(`.nav-item[data-page="${pageId}"]`);
+  if (navItem) navItem.classList.add('active');
+
+  document.getElementById('topbar-title').textContent = pageTitles[pageId] || pageId;
+
+  if (pageId === 'microlearning' && !mlReady) initML();
+}
+
+document.querySelectorAll('.nav-item[data-page]').forEach(item => {
+  item.addEventListener('click', () => navigate(item.dataset.page));
+});
+
+// Phase buttons (visual only — phase-compare tables show all phases simultaneously)
+document.querySelectorAll('.phase-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.phase-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// ════════════════════════════════════════
+// MICROLEARNING ENGINE
+// ════════════════════════════════════════
+let mlIndex = 0;
+let mlReady = false;
+let mlRevealed = false;
+const ML_PER_SESSION = 3;
+
+function initML() {
+  mlReady = true;
+  mlIndex = 0;
+  renderCard();
+}
+
+function renderCard() {
+  const card = document.getElementById('ml-card');
+  const complete = document.getElementById('ml-complete');
+
+  if (mlIndex >= ML_PER_SESSION) {
+    card.style.display = 'none';
+    complete.classList.add('visible');
+    return;
+  }
+
+  card.style.display = 'block';
+  complete.classList.remove('visible');
+
+  const s = scenarios[mlIndex];
+  mlRevealed = false;
+
+  // Reset state
+  document.getElementById('ml-perspective').classList.remove('visible');
+  document.getElementById('ml-next').classList.remove('visible');
+  document.getElementById('ml-textarea').value = '';
+  const submitBtn = document.getElementById('ml-submit');
+  submitBtn.textContent = 'Reflect & See Perspective';
+  submitBtn.style.background = '';
+  submitBtn.disabled = false;
+
+  // Progress dots
+  document.querySelectorAll('.progress-dot').forEach((dot, i) => {
+    dot.classList.remove('done', 'current');
+    if (i < mlIndex) dot.classList.add('done');
+    else if (i === mlIndex) dot.classList.add('current');
+  });
+
+  // Populate card
+  const badge = document.getElementById('ml-badge');
+  badge.textContent = s.industry;
+  badge.style.background = s.bg;
+  badge.style.color = s.color;
+
+  document.getElementById('ml-card-num').textContent = `Card ${mlIndex + 1} of ${ML_PER_SESSION} today`;
+  document.getElementById('ml-title').textContent = s.title;
+  document.getElementById('ml-situation').textContent = s.situation;
+  document.getElementById('ml-human').textContent = `"${s.human}"`;
+
+  document.getElementById('ml-questions').innerHTML = s.questions.map((q, i) => `
+    <div class="ml-question">
+      <div class="ml-q-label">Reflection ${i + 1}</div>
+      <div class="ml-q-text">${q}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('ml-persp-text').textContent = s.perspective;
+  document.getElementById('ml-constitution').innerHTML = `📖 Claude Constitution — ${s.constitution}`;
+}
+
+document.getElementById('ml-submit').addEventListener('click', () => {
+  if (mlRevealed) return;
+  mlRevealed = true;
+  document.getElementById('ml-perspective').classList.add('visible');
+  document.getElementById('ml-next').classList.add('visible');
+  const btn = document.getElementById('ml-submit');
+  btn.textContent = 'Perspective revealed ✓';
+  btn.style.background = '#1B6B45';
+  btn.disabled = true;
+});
+
+document.getElementById('ml-skip').addEventListener('click', () => {
+  mlIndex++;
+  renderCard();
+});
+
+document.getElementById('ml-next').addEventListener('click', () => {
+  mlIndex++;
+  renderCard();
+});
+
+function resetML() {
+  mlIndex = 0;
+  document.getElementById('ml-complete').classList.remove('visible');
+  renderCard();
+}
+</script>
+</body>
+</html>
